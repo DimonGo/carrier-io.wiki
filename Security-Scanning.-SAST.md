@@ -40,9 +40,9 @@ docker run -v "/your_local_path_to_config:/config" \
            -d
 ```
 
-**parameter "-s"** - specifies suite name from configuration file.
-**parameter "-d"** - specifies debug logging level.
-**parameter "-c"** -  specifies path to the configuration file (config.yaml).
+**parameter "-s"** - specifies suite name from configuration file. <br>
+**parameter "-d"** - specifies debug logging level. <br>
+**parameter "-c"** -  specifies path to the configuration file (config.yaml). <br>
 
 Please visit our [Cheat-Sheet](https://github.com/carrier-io/carrier-io/wiki/Security-Scanning.-Cheat-Sheet) to get more information about commands available.
 
