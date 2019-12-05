@@ -96,6 +96,130 @@ Suite consists of three major sections:
 2. Scanners configuration
 3. Reporting configuration
 
+### Available scanners configuration
+
+#### Aem-Hacker
+```yaml
+aemhacker:  # AEM Hacker scanner
+  target: http://app:4502  # scan target
+  scanner_host: 127.0.0.1 # (optional) IP of scanner instance (for SSRF detection)
+  scanner_port: '4444' # (optional) published scanner port to use during SSRF detection
+  save_intermediates_to: /data/intermediates/dast # (optional) Save scan intermediates (raw results, logs, ...)
+```
+
+#### Masscan
+```yaml
+masscan: # masscan TCP port scanner
+  target: http://app:4502  # scan target
+  include_ports: 0-65535 # (optional) Ports to scan
+  exclude_ports: 1,4-40,4444 # (optional) Ports to exclude
+  save_intermediates_to: /data/intermediates/dast # (optional) Save scan intermediates (raw results, logs, ...)
+```
+
+#### Nikto
+```yaml
+nikto: # Nikto web server scanner
+  target: http://app:4502  # scan target
+  nikto_parameters: '' # (optional) Additional scanner parameters
+  save_intermediates_to: /data/intermediates/dast # (optional) Save scan intermediates (raw results, logs, ...)
+```
+
+#### nmap
+```yaml
+nmap: # Nmap Security Scanner
+  target: http://app:4502  # scan target
+  include_ports: 0-65535 # (optional) Ports to scan
+  exclude_ports: 1,4-40,4444 # (optional) Ports to exclude
+  nmap_parameters: -v -sVA # (optional) Additional scanner parameters
+  nse_scripts: ssl-date,http-mobileversion-checker # (optional) NSE scripts to use
+  save_intermediates_to: /data/intermediates/dast # (optional) Save scan intermediates (raw results, logs, ...)
+```
+
+#### Qualys
+```yaml
+qualys: # Qualys (R) Web Application Scanning
+  qualys_api_server: https://qualysapi.qualys.eu  # Qualys API server URL
+  qualys_login: some-user # Qualys user login
+  qualys_password: S0m3P@ssw0rd # Qualys user password
+  qualys_option_profile_id: 12345 # Qualys option profile ID
+  qualys_report_template_id: 12345 # Qualys report template ID
+  qualys_scanner_type: EXTERNAL # Qualys scanner type: EXTERNAL or INTERNAL
+  qualys_scanner_pool: # (INTERNAL only) Qualys scanner pool: list of scanner appliances to choose from
+  - MY_SCANNER_Name1
+  - MY_SCANNER_Name2
+  - MY_OTHERSCANNER_Name
+  random_name: false # Use random project name
+  target: http://app:8080 # scan target
+  exclude: # (optional) URLs regex to exclude from scan
+  - http://app:8080/logout.*
+  auth_login: user # (optional) User login for authenticated scan
+  auth_password: P@ssw0rd # (optional) User password for authenticated scan
+  auth_script: # (optional) Selenium-like script for authenticated scan
+  - {command: open, target: '%Target%/login', value: ''}
+  - {command: waitForElementPresent, target: id=login_login, value: ''}
+  - {command: waitForElementPresent, target: id=login_password, value: ''}
+  - {command: waitForElementPresent, target: id=login_0, value: ''}
+  - {command: type, target: id=login_login, value: '%Username%'}
+  - {command: type, target: id=login_password, value: '%Password%'}
+  - {command: clickAndWait, target: id=login_0, value: ''}
+  logged_in_indicator: Logout # (optional) Response regex that is always present for authenticated user
+  sleep_interval: 10 # (optional) Seconds to sleep after creating new resource
+  status_check_interval: 60 # (optional) Seconds to wait between scan/report status checks
+  retries: 10 # (optional) API request retry count
+  retry_delay: 30 # (optional) API request retry delay
+  timeout: 120 # (optional) API request timeout
+  save_intermediates_to: /data/intermediates/dast # (optional) Save scan intermediates (raw results, logs, ...)
+```
+
+#### SSLyze
+```yaml
+sslyze: # SSLyze SSL/TLS server scanner
+  target: http://app:4502  # scan target
+  save_intermediates_to: /data/intermediates/dast # (optional) Save scan intermediates (raw results, logs, ...)
+```
+
+#### w3af
+```yaml
+w3af: # w3af Web Application Security Scanner
+  target: http://app:4502  # scan target
+  config_file: /path/to/custom.w3af # (optional) Path to custom w3af config file
+  save_intermediates_to: /data/intermediates/dast # (optional) Save scan intermediates (raw results, logs, ...)
+```
+
+#### OWASP Zap
+```yaml
+zap: # OWASP Zed Attack Proxy (ZAP)
+  scan_types: all  # ZAP scan type, supported any combination of: 'all', 'xss', 'sqli'
+  target: http://app:8080 # scan target
+  context_file: /path/to/zap_context # (optional) Path to ZAP context file
+  include: # (optional) URLs regex to additionally include in scan
+  - http://app:8080/path.*
+  exclude: # (optional) URLs regex to exclude from scan
+  - http://app:8080/logout.*
+  exclude_from_context: true # (optional) True/False to add data from exclude option.Or URLs regex list to exclude from context
+  exclude_from_spider: true # (optional) True/False to add data from exclude option.Or URLs regex list to exclude from spider
+  exclude_from_ascan: true # (optional) True/False to add data from exclude option.Or URLs regex list to exclude from active scan
+  exclude_from_proxy: true # (optional) True/False to add data from exclude option.Or URLs regex list to exclude from proxy
+  logged_in_indicator: Logout # (optional) Response regex that is always present for authenticated user
+  logged_out_indicator: Register a new account # (optional) Response regex that is present for unauthenticated user
+  auth_login: user # (optional) User login for authenticated scan
+  auth_password: P@ssw0rd # (optional) User password for authenticated scan
+  auth_script: # (optional) Selenium-like script for authenticated scan
+  - {command: open, target: '%Target%/login', value: ''}
+  - {command: waitForElementPresent, target: id=login_login, value: ''}
+  - {command: waitForElementPresent, target: id=login_password, value: ''}
+  - {command: waitForElementPresent, target: id=login_0, value: ''}
+  - {command: type, target: id=login_login, value: '%Username%'}
+  - {command: type, target: id=login_password, value: '%Password%'}
+  - {command: clickAndWait, target: id=login_0, value: ''}
+  bind_all_interfaces: true # (optional) Bind ZAP to all interfaces or only to localhost
+  daemon_debug: false # (optional) Send ZAP daemon output to stdout
+  java_options: -Xmx499m # (optional) Java options for ZAP daemon
+  split_by_endpoint: false # (optional) Create separate findings for every endpoint
+  save_intermediates_to: /data/intermediates/dast # (optional) Save scan intermediates (raw results, logs, ...)
+```
+
+
 Configuration sections for different modules (scanners, reporting) can be included only when needed.
 
 Configuration file can include data from environmental variables. Example: $MY_VAR will include text from "MY_VAR" variable.
