@@ -20,7 +20,6 @@
 
 * [[Static Application Security Testing|Security-Scanning.-SAST]]
 * [[Dynamic Application Security Testing|Security-Scanning.-DAST]]
-* [[General Security Configuration|Security-Scanning.-General-Configuration-Guidline]]
 * [[Notification and Alerting|Security-Scanning.-Notification-and-Alerting]]
 * [[Cheat Sheet|Security-Scanning.-Cheat-Sheet]]
 

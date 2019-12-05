@@ -1,9 +1,11 @@
-# General security testing configuration
+# Global security testing configuration
 
-All similar settings can be defined once under the *global* dictionary.
+#### All similar settings can be defined once under the *global* dictionary.
 
-For Example:
+In the example below we defined all similar settings applicable to suites under one *global*.
+The *my_staging_web_app_masscan*, *my_staging_web_app_masscan_2*, *my_staging_web_app_port_4444* and *my_staging_web_app_port_8080* suites take the rest of the configuration (email, html-reports and scan ports) from *global*.
 
+#### Example
 ```yaml
 config_version: 2
 
@@ -96,6 +98,3 @@ suites: # Test suites
           masscan: # masscan TCP port scanner
             target: http://nice-app:4432  # scan target
 ```
-
-In the example above we defined all similar settings applicable to suites under one *global*.
-The *my_staging_web_app_masscan*, *my_staging_web_app_masscan_2*, *my_staging_web_app_port_4444* and *my_staging_web_app_port_8080* suites take the rest of the configuration (email, html-reports and scan ports) from *global*.
