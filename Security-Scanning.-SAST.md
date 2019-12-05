@@ -91,6 +91,116 @@ In most cases scanner for code is selected automatically. Code language must be 
 
 **Note**: `code_path` is path to code **inside** container.
 
+### Available scanners configuration
+
+#### Python language scanners
+```yaml
+bandit:  # Python SAST scanner
+  code: /path/to/code  # scan target
+  save_intermediates_to: /data/intermediates/dast # (optional) Save scan intermediates (raw results, logs, ...)
+```
+```yaml
+python: # SAST scanner
+  code: /path/to/code  # scan target
+  composition_analysis: false # enable composition analysis
+  requirements: requirements.txt # (composition analysis) path to requirements.txt (string or list of strings)
+  save_intermediates_to: /data/intermediates/dast # (optional) Save scan intermediates (raw results, logs, ...)
+```
+```yaml
+safety: # Python dependency analyzer
+  requirements: requirements.txt  # path to requirements.txt (string or list of strings)
+  save_intermediates_to: /data/intermediates/dast # (optional) Save scan intermediates (raw results, logs, ...)
+```
+
+#### Java language scanners
+```yaml
+java: # SAST scanner
+  code: /path/to/code  # scan target
+  composition_analysis: false # enable composition analysis
+  scan_path: /path/to/code # (composition analysis) (optional) path to code for analysis
+  scan_opts: '' # (composition analysis) (optional) additional options
+  save_intermediates_to: /data/intermediates/dast # (optional) Save scan intermediates (raw results, logs, ...)
+```
+```yaml
+spotbugs: # SpotBugs Java static analysis
+  code: /path/to/code  # scan target
+  scan_opts: '' # (optional) additional spotbugs options
+  save_intermediates_to: /data/intermediates/dast # (optional) Save scan intermediates (raw results, logs, ...)
+```
+
+#### Go language scanners
+```yaml
+golang: # SAST scanner
+  code: /path/to/code  # scan target
+  save_intermediates_to: /data/intermediates/dast # (optional) Save scan intermediates (raw results, logs, ...)
+```
+
+```yaml
+gosec: # Golang Security Checker
+  code: /path/to/code  # scan target
+  save_intermediates_to: /data/intermediates/dast # (optional) Save scan intermediates (raw results, logs, ...)
+```
+
+#### JavaScript language scanners
+```yaml
+nodejs: # SAST scanner
+  code: /path/to/code  # scan target
+  composition_analysis: false # enable composition analysis
+  devdep: false # (composition analysis) (optional) add dependencies from devDependencies
+  save_intermediates_to: /data/intermediates/dast # (optional) Save scan intermediates (raw results, logs, ...)
+```
+
+```yaml
+npm: # npm audit
+  code: /path/to/code  # scan target
+  add_devdep: false # (optional) add dependencies from devDependencies
+  save_intermediates_to: /data/intermediates/dast # (optional) Save scan intermediates (raw results, logs, ...)
+```
+
+```yaml
+retirejs: # JavaScript libraries scanner
+  code: /path/to/code  # scan target
+  add_devdep: false # (optional) add dependencies from devDependencies
+  save_intermediates_to: /data/intermediates/dast # (optional) Save scan intermediates (raw results, logs, ...)
+```
+
+#### Ruby language scanners
+```yaml
+ruby: # SAST scanner
+  code: /path/to/code  # scan target
+  save_intermediates_to: /data/intermediates/dast # (optional) Save scan intermediates (raw results, logs, ...)
+```
+
+```yaml
+brakeman: # Ruby on Rails static analysis security vulnerability scanner
+  code: /path/to/code  # scan target
+  save_intermediates_to: /data/intermediates/dast # (optional) Save scan intermediates (raw results, logs, ...)
+```
+
+#### Other scanners
+```yaml
+gitleaks: # gitleaks scanning
+  code: /path/to/code  # scan target
+  squash_commits: false # (optional) Make one commit with current code only
+  show_offender_line: true # (optional) Show lines with findings
+  commit_line_limit: 15 # (optional) Limit number of commit lines in one finding. Default: 15
+  redact_offenders: false # (optional) Hide secrets in lines with findings
+  hide_commit_author: false # (optional) Hide information about commits and authors
+  use_custom_rules: false # (optional) Use custom detection rules
+  custom_rules_path: /path/to/rules # (optional) Path to custom rules
+  additional_text: '' # (optional) Additional text to add to description
+  save_intermediates_to: /data/intermediates/sast # (optional) Save scan intermediates (raw results, logs, ...)
+```
+
+```yaml
+ptai: # PT AI scanner report parser
+  code: /path/to/code  # PT AI report HTML file or folder with PT AI HTML reports
+  filtered_statuses: discarded, suspected # (optional) finding statuses to filter-out
+  mail_report: true # (optional) attach report to email (if email reporter is enabled)
+  rename_mail_attachment: true # (optional) rename email attachment
+  rename_pattern: '{project_name}_{testing_type}_{scan_type}_{build_id}.html' # (optional) pattern to rename email attachment to
+```
+
 ### Example
 
 Here is an example full config:
