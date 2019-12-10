@@ -59,7 +59,7 @@ suites: # Test suites
         dast:
           # target environment url defined in global:
           aemhacker:  # AEM Hacker scanner
-            scanner_port: '4444' # (optional) published scanner port to use during SSRF detection
+            scanner_port: '4445' # (optional) published scanner port to use during SSRF detection
 
     # HTML report and other email settings defined under global:
     reporters:
@@ -97,4 +97,18 @@ suites: # Test suites
         dast:
           masscan: # masscan TCP port scanner
             target: http://nice-app:4432  # scan target
+```
+
+### Run security testing
+
+You can run carrier by the command below.
+**Note** Only one suite can be appliyed for each run.
+
+```bash
+$ docker run -v "/your_local_path_to_config/:/config" \
+             -v "/your_local_path_to/reports:/tmp/reports/" \
+             getcarrier/dast:2.0 \
+             run -c /root/config.yaml \
+             -d \
+             -s suite_name
 ```
