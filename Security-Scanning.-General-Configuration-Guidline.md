@@ -103,7 +103,7 @@ suites: # Test suites
 
 You can run carrier by the command below.
 
-**Note** Only one suite can be appliyed for each run.
+**Note** Only one suite can be applied for each run.
 
 ```bash
 $ docker run -v "/your_local_path_to_config/:/config" \
