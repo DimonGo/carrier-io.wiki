@@ -101,7 +101,8 @@ suites: # Test suites
 
 ### Run security testing
 
-You can run carrier by the command below. </br>
+You can run carrier by the command below.
+
 **Note** Only one suite can be appliyed for each run.
 
 ```bash
